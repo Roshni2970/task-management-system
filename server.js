@@ -15,9 +15,26 @@ const app = express();
 // Parse JSON request bodies
 app.use(express.json());
 
-// Server status route
-app.get('/', (req, res) => {
+// Serve screenshot assets and keep /screenshots working
+app.use('/images', express.static(path.join(__dirname, 'public', 'images')));
+app.use('/screenshots', express.static(path.join(__dirname, 'public')));
+
+// Dedicated JSON status endpoint
+app.get('/api/status', (req, res) => {
   res.status(200).json({
+    success: true,
+    message: 'Task Management System API is running',
+  });
+});
+
+// Root route: browsers get the screenshots gallery; API clients (Postman/curl) get JSON status
+app.get('/', (req, res) => {
+  const accept = req.headers.accept || '';
+  if (accept.includes('text/html')) {
+    return res.sendFile(path.join(__dirname, 'public', 'index.html'));
+  }
+
+  return res.status(200).json({
     success: true,
     message: 'Task Management System API is running',
   });
@@ -25,9 +42,6 @@ app.get('/', (req, res) => {
 
 // Task routes
 app.use('/api/tasks', taskRoutes);
-
-// Screenshots gallery frontend
-app.use('/screenshots', express.static(path.join(__dirname, 'public')));
 
 // These two MUST be last
 app.use(notFound);
