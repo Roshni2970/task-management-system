@@ -110,10 +110,10 @@ Status codes: 200 OK, 201 Created, 400 Bad request, 404 Not found, 500 Server er
 Import `docs/Task-Management-System.postman_collection.json` into Postman. It uses two variables: `baseUrl` and `taskId` (set automatically after "Create task"). Detailed steps and expected responses: `docs/01-POSTMAN-TESTING-GUIDE.md`.
 
 ## Live API URL
-`https://your-app-name.onrender.com` (replace after deployment)
+https://task-management-system-229e.onrender.com
 
 ## GitHub Repository
-`https://github.com/your-username/task-management-system` (replace with your link)
+https://github.com/Roshni2970/task-management-system
 
 ## AI Usage Disclosure
 This project was initially created with help from an AI assistant (Claude by Anthropic) for generating the code structure, documentation and explanations. It was later reviewed and refined with AI assistance to align `.env.example`, strengthen input/query validation, harden error handling, add `dueDateDesc` sorting and expand Postman test cases. I reviewed, ran and tested the code, set up my own MongoDB database, and understand how each file works.
