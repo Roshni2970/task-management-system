@@ -1,5 +1,6 @@
 // server.js
 // Entry point of the application.
+const path = require('path');
 const express = require('express');
 const dotenv = require('dotenv');
 
@@ -24,6 +25,9 @@ app.get('/', (req, res) => {
 
 // Task routes
 app.use('/api/tasks', taskRoutes);
+
+// Screenshots gallery frontend
+app.use('/screenshots', express.static(path.join(__dirname, 'public')));
 
 // These two MUST be last
 app.use(notFound);
